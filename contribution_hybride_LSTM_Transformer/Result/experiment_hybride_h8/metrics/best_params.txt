@@ -1,0 +1,19 @@
+Best Trial: 2
+
+Best Params: {
+    'LR': 7.4634e-05,
+    'WEIGHT_DECAY': 7.1641e-05,
+    'DROPOUT_RATE': 0.2850,
+    'BATCH_SIZE': 16,
+    'LOOKBACK': 42,
+    'MAX_EPOCHS': 222,
+    'PATIENCE_ES': 21,
+    'CLIP_GRAD_NORM': 4.4661,
+    'd_model': 256,
+    'nhead': 4,
+    'num_layers': 2,
+    'd_ff': 256
+}
+
+Best Score: 0.3719
+Total Trials: 8

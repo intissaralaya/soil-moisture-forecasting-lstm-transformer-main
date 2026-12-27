@@ -1,0 +1,2 @@
+Mean RMSE across all stations: 1.05
+Mean R² across all stations: 0.35

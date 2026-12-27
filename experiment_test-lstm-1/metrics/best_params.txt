@@ -1,0 +1,14 @@
+Best params: {
+    'LR': 0.004367,
+    'WEIGHT_DECAY': 1.027e-05,
+    'DROPOUT_RATE': 0.1336,
+    'BATCH_SIZE': 16,
+    'LOOKBACK': 35,
+    'MAX_EPOCHS': 488,
+    'PATIENCE_ES': 49,
+    'CLIP_GRAD_NORM': 2.6447
+}
+
+Best Score: -0.3930
+Total Trials: 15
+Best Trial: 12

@@ -1,0 +1,27 @@
+
+# Environnement Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Checkpoints et modèles intermédiaires
+checkpoints/
+trial_*_model.pt
+
+# Bases de données et logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Anciens essais
+old_interval5-*/
+
+# Fichiers temporaires
+.DS_Store
+Thumbs.db
+
+# Données locales : ne pas publier
+data/*.csv
+data/**/*.csv

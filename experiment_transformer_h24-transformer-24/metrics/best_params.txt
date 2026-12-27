@@ -1,0 +1,4 @@
+Mejor params: {'LR': 7.463405005285763e-05, 'WEIGHT_DECAY': 7.16412633891043e-05, 'DROPOUT_RATE': 0.2850313589757198, 'BATCH_SIZE': 16, 'LOOKBACK': 42, 'MAX_EPOCHS': 222, 'PATIENCE_ES': 21, 'CLIP_GRAD_NORM': 4.466117481279364, 'd_model': 256, 'nhead': 4, 'num_layers': 2, 'd_ff': 256}, Score=0.3719
+Trials totales: 8
+Mejor trial: 2
+Valor: 0.3719
