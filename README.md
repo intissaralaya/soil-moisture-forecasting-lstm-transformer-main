@@ -1,100 +1,389 @@
-# Deep Learning for Robust Soil Moisture Forecasting Using LSTM and Transformer
+# Deep Learning for Robust Soil Moisture Forecasting: LSTM, Transformer and Hybrid LSTM–Transformer
 
-**Authors:** Raúl Aguilar, Miguel A. Patricio, et al.  
-**Conference:** SOCO 2025
+## Project Overview
 
----
+This repository is dedicated to the reproduction and extension of the research work presented in:
 
-This repository contains the source code and instructions to reproduce the experiments from the paper:
+**"Deep Learning for Robust Soil Moisture Forecasting Using LSTM and Transformer"**
 
-> **Deep Learning for Robust Soil Moisture Forecasting Using LSTM and Transformer**  
->
-> Raúl Aguilar, Miguel A. Patricio, José M. Molina, Antonio Berlanga, Sergio Zubelzu  
->
-> Accepted at SOCO 2025.
+- **Authors:** Raúl Aguilar, Miguel A. Patricio, José M. Molina, Antonio Berlanga, Sergio Zubelzu
+- **Conference:** SOCO 2025
+- **Publication DOI:** [10.1016/j.pce.2026.104766](https://doi.org/10.1016/j.pce.2026.104766)
 
-## Overview
+The project has two main objectives:
 
-This project aims to predict soil moisture time series using LSTM and Transformer models, focusing on noisy real-world sensor data from the Duero basin (Spain).  
-It includes robust data preprocessing, model training, hyperparameter optimization (Optuna), and evaluation scripts.
+1. **Research Reproduction:** Reproduce the original experiments using LSTM and Transformer models for soil moisture forecasting.
+2. **Research Contribution:** Develop and evaluate a hybrid LSTM–Transformer architecture that combines the temporal modeling capabilities of LSTM networks with the attention mechanisms of Transformers.
 
-### Workflow diagram
-
-![diagram-export-3-7-2025-10_59_40](https://github.com/user-attachments/assets/ab834b9d-e1f9-4fd6-a4f9-b0734d1722db)
+The objective is to investigate whether combining these two architectures can improve soil moisture forecasting performance across different prediction horizons.
 
 ---
 
-## Repository Structure
+## 1. Original Research: Reproduction of the SOCO 2025 Paper
 
+### 1.1. Research Objective
+
+The original study focuses on soil moisture time-series forecasting using deep learning techniques, particularly LSTM and Transformer architectures.
+
+The experiments use real-world environmental sensor data collected from the Duero basin in Spain.
+
+The original implementation includes:
+
+- Data preprocessing and cleaning.
+- Dataset generation and segmentation.
+- Soil moisture time-series analysis.
+- LSTM and Transformer model implementations.
+- Hyperparameter optimization using Optuna.
+- Model training and evaluation.
+- Visualization of forecasting results.
+
+### 1.2. Original Models
+
+**LSTM (Long Short-Term Memory)**
+
+LSTM is a recurrent neural network designed to capture temporal dependencies in sequential data. It uses memory cells and gating mechanisms to retain relevant information over time.
+
+**Transformer**
+
+The Transformer architecture uses self-attention mechanisms to model relationships between elements of an input sequence. It provides an alternative to recurrent architectures for learning temporal patterns.
+
+### 1.3. Original Implementation
+
+The original implementation is maintained separately from the proposed contribution.
+
+Important files:
+
+| File | Description |
+|---|---|
+| `src/models.py` | Original model definitions and utilities |
+| `src/search_train_hiperparameters.py` | Original training and hyperparameter optimization |
+| `src/graph_best_trial_bloque.py` | Visualization of experimental results |
+| `src/graph_best_trial_bloque_corrected.py` | Corrected visualization script |
+| `data/generate_dataset.py` | Dataset generation |
+| `data/segmentate_data.py` | Dataset segmentation |
+
+The original implementation is preserved to maintain a clear distinction between the reproduced research and the proposed extension.
+
+---
+
+## 2. Proposed Contribution: Hybrid LSTM–Transformer Architecture
+
+### 2.1. Motivation
+
+After reproducing and evaluating the original LSTM and Transformer models, we propose an additional hybrid architecture.
+
+The motivation is to combine the complementary characteristics of both models:
+
+- **LSTM branch:** Captures sequential information and temporal dependencies.
+- **Transformer branch:** Uses self-attention to learn relationships between different time steps.
+- **Fusion mechanism:** Combines the learned representations from both branches.
+- **Prediction layer:** Produces the final soil moisture forecasting output.
+
+The proposed architecture aims to exploit both recurrent temporal learning and attention-based representation learning within a unified model.
+
+### 2.2. Hybrid Architecture
+
+The hybrid model follows this general processing pipeline:
+
+1. **Input Layer:** Receives the multivariate time-series data.
+2. **LSTM Branch:** Extracts temporal features from the input sequence.
+3. **Transformer Branch:** Learns temporal relationships using self-attention.
+4. **Feature Fusion:** Combines the representations generated by the two branches.
+5. **Prediction Head:** Processes the fused representation to generate the soil moisture prediction.
+
+The hybrid model is implemented separately from the original architectures to preserve the reproducibility of the initial research.
+
+### 2.3. Contribution Implementation
+
+The contribution is organized in the following directory:
+
+`contribution_hybride_LSTM_Transformer/`
+
+| File / Directory | Description |
+|---|---|
+| `models_hybrid.py` | Definition of the proposed hybrid architecture |
+| `train_hybrid.py` | Training and hyperparameter optimization of the hybrid model |
+| `evaluate_hybrid.py` | Evaluation of the trained hybrid model |
+| `README.txt` | Additional information about the contribution |
+| `Result/` | Experimental results |
+| `Result/experiment_hybride_h1/` | Results for the 1-step prediction horizon |
+| `Result/experiment_hybride_h8/` | Results for the 8-step prediction horizon |
+| `Result/experiment_hybride_h24/` | Results for the 24-step prediction horizon |
+
+Each experimental directory contains the available metrics, hyperparameters, training logs and visualizations.
+
+---
+
+## 3. Dataset and Preprocessing
+
+### 3.1. Dataset Description
+
+The project uses real-world environmental sensor data from the Duero basin in Spain.
+
+The dataset includes five monitoring stations and six input variables:
+
+- Precipitation.
+- Temperature.
+- Ambient humidity.
+- Wind speed.
+- Solar radiation.
+- Soil moisture.
+
+Soil moisture is the target variable to be forecast.
+
+### 3.2. Data Processing Pipeline
+
+The preprocessing stage includes:
+
+- Loading and organizing the raw sensor measurements.
+- Cleaning and preparing the time-series data.
+- Handling the different environmental variables.
+- Generating the merged dataset.
+- Segmenting the data into useful time intervals.
+- Preparing the input sequences and forecasting targets.
+
+### 3.3. Dataset Structure
+
+The main dataset-related files are organized as follows:
+
+```text
+data/
+├── dataset_documentation.md
+├── generate_dataset.py
+├── segmentate_data.py
+├── humidity/
+│   └── raw.csv
+├── intervals/
+│   └── ...
+├── meteo/
+│   └── ...
+└── merged.csv
 ```
-.
-├── data # Data and scripts for dataset creation and preprocessing
+
+---
+
+## 4. Experimental Setup
+
+The project investigates different forecasting horizons, including:
+
+- **Horizon 1:** Short-term forecasting.
+- **Horizon 8:** Intermediate-term forecasting.
+- **Horizon 24:** Longer-term forecasting.
+
+The experiments are conducted using the original LSTM and Transformer models, as well as the proposed hybrid architecture.
+
+Hyperparameter optimization is performed using Optuna in the available training workflows.
+
+The evaluation focuses on forecasting performance using regression metrics, including:
+
+- Root Mean Squared Error (RMSE).
+- Mean Absolute Error (MAE).
+- Coefficient of Determination (R²).
+
+The models are evaluated using the same dataset and forecasting horizons to support a meaningful comparison.
+
+---
+
+## 5. Repository Structure
+
+```text
+soil-moisture-forecasting/
+│
+├── data/
+│   ├── dataset_documentation.md
 │   ├── generate_dataset.py
-│   ├── humidity
-│   │   └── raw.csv
-│   ├── meteo
-│   │   ├── abr_meteo24.csv
-│   │   └── ...
-│   └── segmentate_data.py
+│   ├── segmentate_data.py
+│   ├── humidity/
+│   ├── intervals/
+│   └── meteo/
+│
+├── src/
+│   ├── models.py
+│   ├── graph_best_trial_bloque.py
+│   ├── graph_best_trial_bloque_corrected.py
+│   └── search_train_hiperparameters.py
+│
+├── experiment_lstm_h8-lstm-8/
+├── experiment_test-lstm-1/
+├── experiment_test-lstm-24/
+├── experiment_transformer_h1-transformer-1/
+├── experiment_transformer_h24-transformer-24/
+│
+├── contribution_hybride_LSTM_Transformer/
+│   ├── models_hybrid.py
+│   ├── train_hybrid.py
+│   ├── evaluate_hybrid.py
+│   └── Result/
+│       ├── experiment_hybride_h1/
+│       ├── experiment_hybride_h8/
+│       └── experiment_hybride_h24/
+│
+├── requirements.txt
 ├── LICENSE
 ├── README.md
-├── requirements.txt
-└── src 
-    ├── models.py  # Models definition and utilities
-    ├── graph_best_trial_bloque.py  # Visualization of best trial results
-    └── search_train_hiperparameters.py # Main script for hyperparameter optimization and training
+└── .gitignore
 ```
 
+*Note: The structure above highlights the main project components. Some experiment directories contain additional logs, metrics and plots.*
 
 ---
 
-## Getting Started
+## 6. Getting Started
 
-### 1. Clone this repository
+### 6.1. Clone the Repository
 
 ```bash
-git clone https://github.com/Ragarr/soil-moisture-forecasting-lstm-transformer
-cd soil-moisture-forecasting-lstm-transformer
+git clone https://github.com/intissaralaya/soil-moisture-forecasting.git
+cd soil-moisture-forecasting
 ```
 
-### 2. Install dependencies
+### 6.2. Create a Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+### 6.3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Prepare the data
+### 6.4. Prepare the Dataset
 
-Run the data preprocessing script to generate the dataset:
+To generate the dataset:
+
 ```bash
 python data/generate_dataset.py
 ```
-Then segment the data to extract useful subsets:
+
+Then segment the data:
+
 ```bash
 python data/segmentate_data.py
 ```
 
-### 4. Training and Hyperparameter Optimization
-Run the main script to start hyperparameter optimization and model training:
+### 6.5. Reproduce the Original Experiments
+
+To train the original Transformer model with a forecasting horizon of 8:
+
 ```bash
 python src/search_train_hiperparameters.py --model_type transformer --horizon 8
 ```
-Available options:
 
-* --model_type: lstm, transformer, or dummy
+For the original LSTM model:
 
-* --horizon: Number of steps to predict (e.g., 1, 8, 24)
+```bash
+python src/search_train_hiperparameters.py --model_type lstm --horizon 8
+```
 
-* --output_dir: (optional) Where to save results/checkpoints/logs
+Available model types:
 
-Checkpoints, metrics, and logs will be created under experiment-* directories.
+- `lstm`
+- `transformer`
+- `dummy`
 
-### 5. Evaluation and Results
-- The script will output best metrics and save the best model parameters and metrics to disk.
+The forecasting horizon can be adjusted according to the desired experiment.
 
-- The script graph_best_trial_bloque.py can be used to visualize the best trial results. And output the best model's predictions and metrics.
+### 6.6. Run the Hybrid Contribution
 
-## Citation
-If you use this code or base your research on it, please cite:
-[10.1016/j.pce.2026.104766](https://doi.org/10.1016/j.pce.2026.104766)
-"# soil-moisture-forecasting-lstm-transformer-main" 
+The hybrid implementation is available in:
+
+```text
+contribution_hybride_LSTM_Transformer/
+```
+
+The main scripts are:
+
+- `models_hybrid.py`: Hybrid model architecture.
+- `train_hybrid.py`: Model training.
+- `evaluate_hybrid.py`: Model evaluation.
+
+To check the supported execution arguments:
+
+```bash
+python contribution_hybride_LSTM_Transformer/train_hybrid.py --help
+```
+
+The exact training and evaluation configurations should follow the arguments defined in these scripts.
+
+---
+
+## 7. Results and Comparison
+
+The project contains experimental results for the original models and the proposed hybrid architecture.
+
+The objective of the comparative analysis is to evaluate the performance of the three approaches:
+
+1. Original LSTM.
+2. Original Transformer.
+3. Proposed Hybrid LSTM–Transformer.
+
+The comparison considers the different forecasting horizons and the evaluation metrics RMSE, MAE and R².
+
+### Experimental Results
+
+Results are organized in the corresponding experiment directories.
+
+```text
+experiment_*/
+    ├── logs/
+    ├── metrics/
+    └── plots/
+
+contribution_hybride_LSTM_Transformer/
+    └── Result/
+        ├── experiment_hybride_h1/
+        ├── experiment_hybride_h8/
+        └── experiment_hybride_h24/
+```
+
+These directories contain the available training logs, best hyperparameters, evaluation metrics and prediction visualizations.
+
+A detailed comparison should be based on the final evaluation metrics obtained for each model and forecasting horizon.
+
+---
+
+## 8. Research Contribution
+
+The main contribution of this project is the investigation of a hybrid deep learning architecture for soil moisture forecasting.
+
+Unlike the original study, which evaluates LSTM and Transformer models separately, this extension investigates their integration into a unified architecture.
+
+The contribution aims to:
+
+- Explore the complementarity of recurrent and attention-based architectures.
+- Combine temporal representations learned by LSTM and Transformer components.
+- Evaluate the hybrid model across multiple forecasting horizons.
+- Compare its performance with the original individual models.
+- Investigate the potential benefits and limitations of hybrid temporal modeling for environmental time-series forecasting.
+
+This extension is an additional experimental contribution and is not presented as part of the original SOCO 2025 paper.
+
+---
+
+## 9. Citation
+
+If you use the original research or its implementation, please cite the following publication:
+
+Aguilar, R., Patricio, M. A., Molina, J. M., Berlanga, A., and Zubelzu, S.
+
+**Deep Learning for Robust Soil Moisture Forecasting Using LSTM and Transformer.**
+
+SOCO 2025.
+
+DOI: [https://doi.org/10.1016/j.pce.2026.104766](https://doi.org/10.1016/j.pce.2026.104766)
+
+---
+
+## 10. Acknowledgments
+
+This project builds upon the original research and implementation by Raúl Aguilar and collaborators.
+
+The hybrid LSTM–Transformer architecture and its associated experiments represent an additional research contribution developed as an extension of the reproduced work.
